@@ -32,15 +32,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }, []);
 
     const login = (userData: any) => {
-        setUser(userData); 
+        // Guardamos el token en localStorage por si las cookies fallan
+        if (userData.token) {
+            localStorage.setItem('auth_token', userData.token);
+        }
+        setUser(userData.usuario); 
     };
 
     const logout = async () => {
         try {
             await authService.logout();
+            localStorage.removeItem('auth_token');
             setUser(null);
         } catch (error) {
             console.error("Error al cerrar sesión:", error);
+            localStorage.removeItem('auth_token');
             setUser(null);
         }
     };

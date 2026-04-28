@@ -13,4 +13,18 @@ const api = axios.create({
     }
 });
 
+// INTERCEPTOR: Agrega el token a las cabeceras si existe en localStorage
+api.interceptors.request.use(
+    (config) => {
+        const token = localStorage.getItem('auth_token');
+        if (token) {
+            config.headers.Authorization = `Token ${token}`;
+        }
+        return config;
+    },
+    (error) => {
+        return Promise.reject(error);
+    }
+);
+
 export default api;
